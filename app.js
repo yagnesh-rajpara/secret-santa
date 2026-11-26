@@ -4,6 +4,7 @@
 let participants = [];
 let secretSantaPairs = []; // Array of { giver, receiver }
 let portalData = null; // Used when viewing individual personal link
+let currentPortalToken = null;
 
 // Load initial data from localStorage if exists
 function loadSavedData() {
@@ -426,6 +427,7 @@ function checkPersonalPortalUrl() {
   if (!data || !data.g || !data.r) return false;
 
   portalData = data;
+  currentPortalToken = token;
 
   // Hide the organizer card completely!
   const organizerCard = document.getElementById('organizerCard');
@@ -436,6 +438,22 @@ function checkPersonalPortalUrl() {
   portalCard.classList.remove('hidden');
 
   document.getElementById('portalGreeting').innerText = `Hello, ${data.g}! 🎅`;
+
+  // View-Once Check: Check if this link was already opened
+  const openedRecord = localStorage.getItem('opened_santa_' + token);
+  if (openedRecord) {
+    let parsedTime = 'earlier';
+    try {
+      const parsed = JSON.parse(openedRecord);
+      if (parsed.time) parsedTime = parsed.time;
+    } catch (e) {}
+
+    document.getElementById('portalGiftBoxWrapper').classList.add('hidden');
+    document.getElementById('portalAlreadyOpenedBox').classList.remove('hidden');
+    document.getElementById('openedTimestamp').innerText = parsedTime;
+    return true;
+  }
+
   return true;
 }
 
@@ -580,6 +598,22 @@ function openPortalGift() {
     resultBox.classList.remove('hidden');
     resultBox.classList.add('celebrate');
     showToast('🎉 Your Secret Santa match is revealed!');
+
+    // Mark link as opened (View-Once lock)
+    if (currentPortalToken) {
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      }) + ' at ' + now.toLocaleTimeString(undefined, {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      try {
+        localStorage.setItem('opened_santa_' + currentPortalToken, JSON.stringify({ time: formattedDate }));
+      } catch (e) {}
+    }
   }, 950);
 }
 

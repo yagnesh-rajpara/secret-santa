@@ -942,6 +942,62 @@ body {
   line-height: 1.6;
 }
 
+/* Already Opened / Burn Card */
+.already-opened-card {
+  background: #fff;
+  border: 2px solid #fca5a5;
+  border-radius: var(--radius-lg);
+  padding: 35px 25px;
+  max-width: 440px;
+  margin: 20px auto;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.12);
+}
+
+.lock-burn-icon {
+  font-size: 3.2rem;
+  margin-bottom: 12px;
+}
+
+.already-opened-card h2 {
+  font-size: 1.6rem;
+  color: #b91c1c;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.already-opened-msg {
+  color: #4b5563;
+  font-size: 0.95rem;
+  margin-bottom: 18px;
+}
+
+.already-opened-msg strong {
+  color: #1f2937;
+}
+
+.tamper-warning {
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: #991b1b;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.view-once-pill {
+  display: inline-block;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 15px;
+}
+
 #confetti-canvas {
   position: fixed;
   top: 0;

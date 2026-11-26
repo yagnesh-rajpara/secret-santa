@@ -120,10 +120,10 @@ David Lee, Sales"></textarea>
         </div>
 
         <div class="security-banner">
-          <span class="security-icon">🛡️</span>
+          <span class="security-icon">⚡</span>
           <div>
-            <strong>100% Private & Surprise-Safe:</strong>
-            <p>Click <strong>"WhatsApp"</strong> or <strong>"Copy Link"</strong> next to a person's name and send it to them. When they open their link, only their assigned recipient will be revealed!</p>
+            <strong>View-Once Protected Links:</strong>
+            <p>Click <strong>"WhatsApp"</strong> or <strong>"Copy Link"</strong> next to a person's name to send them their private card. Each link can only be unboxed once. If someone tries to open it beforehand, it will show an alert that the link was already opened!</p>
           </div>
         </div>
 
@@ -140,9 +140,21 @@ David Lee, Sales"></textarea>
     <!-- Personal Direct Portal (When opened via individual link) -->
     <div id="personalPortalCard" class="main-card personal-portal hidden">
       <div class="portal-header">
-        <div class="portal-badge">🎁 Personal Secret Santa Card</div>
+        <div class="portal-badge">⚡ View-Once Secret Link</div>
         <h1 id="portalGreeting">Hello, Participant!</h1>
         <p class="portal-subtitle">You have been invited to Secret Santa! Click the gift box below to reveal your assigned person.</p>
+      </div>
+
+      <!-- Shown if already opened previously -->
+      <div id="portalAlreadyOpenedBox" class="already-opened-card hidden">
+        <div class="lock-burn-icon">🔒</div>
+        <h2>Link Already Opened</h2>
+        <p class="already-opened-msg">
+          This Secret Santa card was already opened and viewed on <strong id="openedTimestamp">earlier</strong>.
+        </p>
+        <div class="tamper-warning">
+          <span>⚠️ <strong>Security Notice:</strong> To ensure complete secrecy and prevent peeking, each secret link can only be unboxed once.</span>
+        </div>
       </div>
 
       <div class="gift-box-wrapper" id="portalGiftBoxWrapper">
@@ -179,6 +191,9 @@ David Lee, Sales"></textarea>
         <h2 id="portalTargetName" style="font-size: 2.8rem; color: #14532d; margin: 14px 0; font-weight: 800; letter-spacing: -0.5px;">Receiver Name</h2>
         <span id="portalTargetGroup" class="revealed-group">Group: Engineering</span>
         <p class="keep-secret-note">🤫 Shhh! Don't let anyone know who you got!</p>
+        <div class="view-once-pill">
+          <span>🔒 View-Once Activated • This link cannot be opened again</span>
+        </div>
       </div>
     </div>
   </div>
