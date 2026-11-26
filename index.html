@@ -138,23 +138,22 @@ David Lee, Sales"></textarea>
 
     <!-- Personal Direct Portal (When opened via individual link) -->
     <div id="personalPortalCard" class="main-card personal-portal hidden">
-      <header class="header">
-        <div class="badge">🎁 Personal Secret Santa Card</div>
+      <div class="portal-header">
+        <div class="portal-badge">🎁 Personal Secret Santa Card</div>
         <h1 id="portalGreeting">Hello, Participant!</h1>
-        <p class="subtitle">You have been invited to Secret Santa! Click the gift box below to reveal your assigned person.</p>
-      </header>
+        <p class="portal-subtitle">You have been invited to Secret Santa! Click the gift box below to reveal your assigned person.</p>
+      </div>
 
       <div class="gift-box-wrapper" id="portalGiftBoxWrapper">
         <div class="gift-box" id="portalGiftBox" onclick="openPortalGift()">
-          <div class="gift-lid">🎀</div>
           <div class="gift-body">🎁</div>
           <span class="click-hint">Tap / Click to Open Your Gift Box!</span>
         </div>
       </div>
 
-      <div id="portalResultBox" class="revealed-card hidden" style="margin: 20px auto; max-width: 480px; text-align: center;">
+      <div id="portalResultBox" class="revealed-card hidden" style="margin: 25px auto; max-width: 480px; text-align: center;">
         <div class="revealed-badge">You are Secret Santa for</div>
-        <h2 id="portalTargetName" style="font-size: 2.4rem; color: #166534; margin: 12px 0;">Receiver Name</h2>
+        <h2 id="portalTargetName" style="font-size: 2.6rem; color: #14532d; margin: 12px 0; font-weight: 800;">Receiver Name</h2>
         <span id="portalTargetGroup" class="revealed-group">Group: Engineering</span>
         <p class="keep-secret-note">🤫 Shhh! Keep it a secret until the gift exchange!</p>
       </div>

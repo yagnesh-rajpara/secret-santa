@@ -898,9 +898,48 @@ body {
   margin-bottom: 15px;
 }
 
-/* Personal Portal */
+/* Personal Portal Styles */
 .personal-portal {
-  border-top: 6px solid #f59e0b;
+  border-top: 6px solid var(--primary-red);
+  text-align: center;
+  padding: 40px 25px;
+  max-width: 620px;
+  margin: 30px auto;
+}
+
+.portal-header {
+  margin-bottom: 30px;
+}
+
+.portal-badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 15px;
+}
+
+.personal-portal h1#portalGreeting {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #b91c1c;
+  text-shadow: none;
+  margin-bottom: 10px;
+  line-height: 1.15;
+}
+
+.portal-subtitle {
+  font-size: 1.05rem;
+  color: #374151;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
 }
 
 /* Toast Notification */
