@@ -439,26 +439,148 @@ function checkPersonalPortalUrl() {
   return true;
 }
 
+// Holiday Chime Synthesizer (Native Web Audio API)
+function playHolidayChime() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    const ctx = new AudioContext();
+    // Festive arpeggio notes: C5, E5, G5, C6
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      const startTime = ctx.currentTime + i * 0.12;
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.18, startTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.7);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.75);
+    });
+  } catch (e) {
+    // Audio context may be restricted by browser policy before user interaction
+  }
+}
+
+// Celebration Confetti Explosion
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  const colors = ['#ef4444', '#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#ffffff'];
+  const particleCount = 100;
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push({
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      vx: (Math.random() - 0.5) * 16,
+      vy: (Math.random() - 0.7) * 18 - 4,
+      size: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * 360,
+      vRot: (Math.random() - 0.5) * 12,
+      opacity: 1,
+      shape: Math.random() > 0.3 ? 'rect' : 'circle'
+    });
+  }
+
+  let animationId;
+  function updateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.45; // gravity
+      p.vx *= 0.98; // air resistance
+      p.rotation += p.vRot;
+      p.opacity -= 0.008;
+
+      if (p.opacity > 0 && p.y < canvas.height) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === 'rect') {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.4);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    });
+
+    if (alive) {
+      animationId = requestAnimationFrame(updateConfetti);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      cancelAnimationFrame(animationId);
+    }
+  }
+
+  updateConfetti();
+}
+
 function openPortalGift() {
   if (!portalData) return;
 
+  const boxEl = document.getElementById('presentBoxElement');
+  const giftCard = document.getElementById('portalGiftBox');
   const giftWrapper = document.getElementById('portalGiftBoxWrapper');
   const resultBox = document.getElementById('portalResultBox');
   const targetName = document.getElementById('portalTargetName');
   const targetGroup = document.getElementById('portalTargetGroup');
 
-  giftWrapper.classList.add('hidden');
+  // Prevent multiple clicks
+  if (giftCard.getAttribute('data-opening') === 'true') return;
+  giftCard.setAttribute('data-opening', 'true');
 
-  targetName.innerText = portalData.r;
-  if (portalData.rg) {
-    targetGroup.innerText = `Group: ${portalData.rg}`;
-    targetGroup.style.display = 'inline-block';
-  } else {
-    targetGroup.style.display = 'none';
-  }
+  // 1. Play Holiday Chime
+  playHolidayChime();
 
-  resultBox.classList.remove('hidden');
-  showToast('🎉 Your Secret Santa match is revealed!');
+  // 2. Start Excitement Wobble/Shake
+  if (boxEl) boxEl.classList.add('wobble');
+
+  // 3. Open Lid and Blast Confetti after 500ms
+  setTimeout(() => {
+    if (boxEl) {
+      boxEl.classList.remove('wobble');
+      boxEl.classList.add('open');
+    }
+    launchConfetti();
+  }, 500);
+
+  // 4. Reveal Recipient Card after lid opens
+  setTimeout(() => {
+    giftWrapper.classList.add('hidden');
+
+    targetName.innerText = portalData.r;
+    if (portalData.rg) {
+      targetGroup.innerText = `Group: ${portalData.rg}`;
+      targetGroup.style.display = 'inline-block';
+    } else {
+      targetGroup.style.display = 'none';
+    }
+
+    resultBox.classList.remove('hidden');
+    resultBox.classList.add('celebrate');
+    showToast('🎉 Your Secret Santa match is revealed!');
+  }, 950);
 }
 
 // Toast notification

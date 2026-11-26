@@ -942,6 +942,272 @@ body {
   line-height: 1.6;
 }
 
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* Interactive Gift Card Presentation */
+.gift-card-interactive {
+  position: relative;
+  background: linear-gradient(145deg, #fffafa 0%, #fee2e2 100%);
+  border: 3px dashed #ef4444;
+  border-radius: 24px;
+  padding: 45px 30px 30px;
+  max-width: 380px;
+  margin: 0 auto;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 16px 36px rgba(239, 68, 68, 0.16);
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+}
+
+.gift-card-interactive:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 22px 48px rgba(239, 68, 68, 0.26);
+  border-color: #dc2626;
+}
+
+.gift-card-interactive:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Floating sparkles around the box */
+.sparkle-particle {
+  position: absolute;
+  font-size: 1.4rem;
+  pointer-events: none;
+  animation: floatSparkle 2.5s infinite ease-in-out;
+}
+
+.sp-1 { top: 15px; left: 25px; animation-delay: 0s; }
+.sp-2 { top: 20px; right: 25px; animation-delay: 0.8s; font-size: 1.2rem; }
+.sp-3 { bottom: 70px; right: 20px; animation-delay: 1.5s; font-size: 1.1rem; }
+
+@keyframes floatSparkle {
+  0%, 100% { transform: translateY(0) scale(0.9) rotate(0deg); opacity: 0.7; }
+  50% { transform: translateY(-8px) scale(1.2) rotate(15deg); opacity: 1; }
+}
+
+/* Layered Present Box */
+.present-box {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 10px auto 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+/* Gentle idle bounce */
+.present-box:not(.wobble):not(.open) {
+  animation: idleBounce 3s infinite ease-in-out;
+}
+
+@keyframes idleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Wobble / Shake during unwrap click */
+.present-box.wobble {
+  animation: boxWobble 0.6s infinite ease-in-out;
+}
+
+@keyframes boxWobble {
+  0%, 100% { transform: rotate(0deg) scale(1.05); }
+  20% { transform: rotate(-8deg) scale(1.08); }
+  40% { transform: rotate(8deg) scale(1.08); }
+  60% { transform: rotate(-6deg) scale(1.1); }
+  80% { transform: rotate(6deg) scale(1.1); }
+}
+
+/* Present Lid */
+.present-lid {
+  position: relative;
+  z-index: 3;
+  width: 150px;
+  height: 38px;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.lid-cap {
+  width: 100%;
+  height: 28px;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2), inset 0 2px 2px rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.lid-cap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 100%;
+  background: linear-gradient(180deg, #fcd34d 0%, #d97706 100%);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+/* Bow loops */
+.present-bow {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bow-left, .bow-right {
+  width: 26px;
+  height: 22px;
+  border: 4px solid #f59e0b;
+  border-radius: 50% 50% 10% 50%;
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+}
+
+.bow-left {
+  transform: rotate(-35deg);
+  margin-right: -4px;
+}
+
+.bow-right {
+  transform: rotate(35deg) scaleX(-1);
+  margin-left: -4px;
+}
+
+.bow-center {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #f59e0b;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  z-index: 4;
+}
+
+/* Present Body */
+.present-body {
+  width: 130px;
+  height: 95px;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  border-radius: 0 0 10px 10px;
+  position: relative;
+  box-shadow: 0 12px 24px rgba(153, 27, 27, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  margin-top: -6px;
+  overflow: hidden;
+}
+
+.body-ribbon-vertical {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 100%;
+  background: linear-gradient(180deg, #fcd34d 0%, #d97706 100%);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+.body-ribbon-horizontal {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 24px;
+  background: linear-gradient(90deg, #fcd34d 0%, #d97706 100%);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+/* Lid opening animation */
+.present-box.open .present-lid {
+  transform: translateY(-70px) rotate(-18deg) scale(1.1);
+  opacity: 0;
+}
+
+.present-box.open .present-body {
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.4s ease 0.1s;
+}
+
+/* Action Banner */
+.gift-action-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #dc2626;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+  transition: all 0.2s ease;
+}
+
+.gift-card-interactive:hover .gift-action-banner {
+  background: #b91c1c;
+  transform: scale(1.05);
+  box-shadow: 0 8px 22px rgba(185, 28, 28, 0.45);
+}
+
+.pulse-icon {
+  font-size: 1.3rem;
+  animation: fingerTap 1.2s infinite ease-in-out;
+}
+
+@keyframes fingerTap {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Celebration Stars */
+.celebration-stars {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  animation: starPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes starPop {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.3); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Result Reveal Animation */
+.revealed-card.celebrate {
+  animation: cardCelebrate 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 3px solid #16a34a;
+  box-shadow: 0 16px 40px rgba(22, 163, 74, 0.25);
+}
+
+@keyframes cardCelebrate {
+  0% { transform: scale(0.7) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;

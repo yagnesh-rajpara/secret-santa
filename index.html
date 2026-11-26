@@ -12,6 +12,7 @@
 <body>
   <!-- Snow background particles container -->
   <div id="snow-container"></div>
+  <canvas id="confetti-canvas"></canvas>
 
   <div class="app-container">
     <!-- Main Organizer Card (Hidden when opening an individual link) -->
@@ -145,17 +146,39 @@ David Lee, Sales"></textarea>
       </div>
 
       <div class="gift-box-wrapper" id="portalGiftBoxWrapper">
-        <div class="gift-box" id="portalGiftBox" onclick="openPortalGift()">
-          <div class="gift-body">🎁</div>
-          <span class="click-hint">Tap / Click to Open Your Gift Box!</span>
+        <div class="gift-card-interactive" id="portalGiftBox" onclick="openPortalGift()">
+          <div class="sparkle-particle sp-1">✨</div>
+          <div class="sparkle-particle sp-2">⭐</div>
+          <div class="sparkle-particle sp-3">✨</div>
+
+          <div class="present-box" id="presentBoxElement">
+            <div class="present-lid" id="presentLid">
+              <div class="present-bow">
+                <div class="bow-left"></div>
+                <div class="bow-right"></div>
+                <div class="bow-center"></div>
+              </div>
+              <div class="lid-cap"></div>
+            </div>
+            <div class="present-body">
+              <div class="body-ribbon-vertical"></div>
+              <div class="body-ribbon-horizontal"></div>
+            </div>
+          </div>
+
+          <div class="gift-action-banner">
+            <span class="pulse-icon">👆</span>
+            <span class="action-text">Tap / Click to Unwrap Gift!</span>
+          </div>
         </div>
       </div>
 
       <div id="portalResultBox" class="revealed-card hidden" style="margin: 25px auto; max-width: 480px; text-align: center;">
+        <div class="celebration-stars">🎉 🎁 🎄</div>
         <div class="revealed-badge">You are Secret Santa for</div>
-        <h2 id="portalTargetName" style="font-size: 2.6rem; color: #14532d; margin: 12px 0; font-weight: 800;">Receiver Name</h2>
+        <h2 id="portalTargetName" style="font-size: 2.8rem; color: #14532d; margin: 14px 0; font-weight: 800; letter-spacing: -0.5px;">Receiver Name</h2>
         <span id="portalTargetGroup" class="revealed-group">Group: Engineering</span>
-        <p class="keep-secret-note">🤫 Shhh! Keep it a secret until the gift exchange!</p>
+        <p class="keep-secret-note">🤫 Shhh! Don't let anyone know who you got!</p>
       </div>
     </div>
   </div>
