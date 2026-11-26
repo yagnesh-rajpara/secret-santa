@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎅 Secret Santa Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Snow background particles container -->
+  <div id="snow-container"></div>
+
+  <div class="app-container">
+    <!-- Main Organizer Card (Hidden when opening an individual link) -->
+    <div id="organizerCard">
+      <header class="header">
+        <h1>🎅 Secret Santa Generator</h1>
+        <p class="subtitle">Add participants and their groups, then generate private Secret Santa links to share directly with each person!</p>
+      </header>
+
+      <div class="main-card">
+        <!-- Tabs for Input Modes -->
+        <div class="tabs">
+          <button class="tab-btn active" id="tabSingleBtn" onclick="switchTab('single')">
+            👤 Single Entry
+          </button>
+          <button class="tab-btn" id="tabBulkBtn" onclick="switchTab('bulk')">
+            📋 Bulk Add / Paste List
+          </button>
+        </div>
+
+        <!-- Single Entry Form -->
+        <div id="singleEntrySection" class="entry-section">
+          <form id="addPersonForm" onsubmit="handleAddPerson(event)">
+            <div class="input-grid">
+              <div class="form-group">
+                <label for="personName">Participant Name <span class="req">*</span></label>
+                <input type="text" id="personName" placeholder="e.g. John Doe, Sarah" required autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label for="personGroup">Group / Team / Department (Optional)</label>
+                <input type="text" id="personGroup" placeholder="e.g. Marketing, Engineering, Family" autocomplete="off">
+                <small class="hint">Prevents members of the same group from being paired together.</small>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <span>➕ Add Participant</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Bulk Entry Form -->
+        <div id="bulkEntrySection" class="entry-section hidden">
+          <div class="form-group">
+            <label for="bulkInput">Paste Names (One per line, optional format: <code>Name, Group</code>):</label>
+            <textarea id="bulkInput" rows="5" placeholder="John Doe, Marketing
+Sarah Smith, Sales
+Michael Brown, Marketing
+Emma Wilson, HR
+David Lee, Sales"></textarea>
+            <small class="hint">Enter one participant per line. You can optionally append their group after a comma.</small>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="handleBulkAdd()">
+            <span>📥 Add All from List</span>
+          </button>
+        </div>
+
+        <!-- Settings / Rules -->
+        <div class="rules-card">
+          <h3>⚙️ Matching Rules</h3>
+          <label class="toggle-control">
+            <input type="checkbox" id="preventSameGroup" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">
+              <strong>Prevent Same-Group Pairing</strong>
+              <small>Participants in the same group will not be assigned to each other.</small>
+            </span>
+          </label>
+        </div>
+
+        <!-- Participants List Section -->
+        <div class="participants-section">
+          <div class="section-header">
+            <h3>
+              👥 Participants (<span id="participantCount">0</span>)
+            </h3>
+            <div class="actions">
+              <button class="btn-text text-danger" onclick="clearAllParticipants()" id="clearBtn" style="display: none;">
+                🗑️ Clear All
+              </button>
+            </div>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">🎁</div>
+            <p>No participants added yet. Add names using the form above!</p>
+          </div>
+
+          <div id="participantsList" class="participants-grid"></div>
+
+          <div class="generate-wrapper">
+            <button id="generateBtn" class="btn btn-huge btn-gold" onclick="generateSecretSanta()" disabled>
+              🎲 Draw Secret Santa Now!
+            </button>
+            <p id="validationMsg" class="validation-note">A minimum of 3 participants is required to draw Secret Santa.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Section (Direct Secret Links Only) -->
+      <div id="resultsCard" class="main-card results-card hidden">
+        <div class="results-header">
+          <div class="badge success">🎉 Matching Done!</div>
+          <h2>Secret Santa Links Ready</h2>
+          <p>Share each private link with the corresponding participant. Only they can see who their gift target is!</p>
+        </div>
+
+        <div class="security-banner">
+          <span class="security-icon">🛡️</span>
+          <div>
+            <strong>100% Private & Surprise-Safe:</strong>
+            <p>Click <strong>"WhatsApp"</strong> or <strong>"Copy Link"</strong> next to a person's name and send it to them. When they open their link, only their assigned recipient will be revealed!</p>
+          </div>
+        </div>
+
+        <div class="participants-share-list" id="participantsShareList"></div>
+
+        <div class="result-actions" style="margin-top: 25px; justify-content: center;">
+          <button class="btn btn-secondary" onclick="copyAllLinks()">
+            📋 Copy All Invite Links
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal Direct Portal (When opened via individual link) -->
+    <div id="personalPortalCard" class="main-card personal-portal hidden">
+      <header class="header">
+        <div class="badge">🎁 Personal Secret Santa Card</div>
+        <h1 id="portalGreeting">Hello, Participant!</h1>
+        <p class="subtitle">You have been invited to Secret Santa! Click the gift box below to reveal your assigned person.</p>
+      </header>
+
+      <div class="gift-box-wrapper" id="portalGiftBoxWrapper">
+        <div class="gift-box" id="portalGiftBox" onclick="openPortalGift()">
+          <div class="gift-lid">🎀</div>
+          <div class="gift-body">🎁</div>
+          <span class="click-hint">Tap / Click to Open Your Gift Box!</span>
+        </div>
+      </div>
+
+      <div id="portalResultBox" class="revealed-card hidden" style="margin: 20px auto; max-width: 480px; text-align: center;">
+        <div class="revealed-badge">You are Secret Santa for</div>
+        <h2 id="portalTargetName" style="font-size: 2.4rem; color: #166534; margin: 12px 0;">Receiver Name</h2>
+        <span id="portalTargetGroup" class="revealed-group">Group: Engineering</span>
+        <p class="keep-secret-note">🤫 Shhh! Keep it a secret until the gift exchange!</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
